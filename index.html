@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SABR International Group | Official Website</title>
+  <meta name="description" content="SABR International Group - HR consultancy, tours and travels, media and 15 business sectors in the UAE." />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dusty: {
+              DEFAULT: '#4A3B5C',
+              light: '#64527A',
+              dark: '#352944',
+              soft: '#EFEBF4'
+            },
+            charcoal: {
+              DEFAULT: '#1F2024',
+              surface: '#2A2B31',
+              muted: '#4B4C56'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F0D573',
+              dark: '#A6861E',
+              soft: '#FBF6E5'
+            },
+            canvas: '#F7F6FA'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      scroll-behavior: smooth;
+      background-color: #F7F6FA;
+      color: #1F2024;
+      overflow-x: hidden;
+    }
+
+    /* Gold shimmer effect for Splash Logo */
+    .gold-shimmer {
+      background: linear-gradient(110deg, #9F7C1B 15%, #D4AF37 35%, #FFF4BE 50%, #F0D573 65%, #9F7C1B 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 2.6s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* 3-Second Splash Progress Bar */
+    .splash-progress {
+      width: 0%;
+      animation: fill3s 3s linear forwards;
+    }
+    @keyframes fill3s {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Compact Live Market Ticker */
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-track { display: inline-flex; animation: tickerMove 28s linear infinite; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerMove {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .arch-dusty {
+      background: radial-gradient(circle at 85% 20%, rgba(212,175,55,0.22), transparent 45%),
+                  linear-gradient(135deg, #1F2024 0%, #352944 55%, #4A3B5C 100%);
+    }
+    .arch-gold {
+      background: radial-gradient(circle at 15% 80%, rgba(74,59,92,0.55), transparent 50%),
+                  linear-gradient(135deg, #1F2024 0%, #2A2B31 60%, #4E3E18 100%);
+    }
+
+    .fade-up {
+      animation: fadeUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .figma-card {
+      box-shadow: 0 4px 20px rgba(31, 32, 36, 0.05), 0 1px 2px rgba(31, 32, 36, 0.04);
+    }
+    .figma-shadow-lg {
+      box-shadow: 0 14px 36px rgba(31, 32, 36, 0.12);
+    }
+
+    #side-drawer { transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+    #drawer-backdrop { transition: opacity 0.25s ease; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. SPLASH SCREEN (3-Second Auto-Transition to Login)                  -->
+  <!-- ===================================================================== -->
+  <section id="screen-splash" class="fixed inset-0 z-[60] flex flex-col items-center justify-center arch-dusty text-white px-6">
+    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-gold/15 pointer-events-none"></div>
+    <div class="absolute w-52 h-52 sm:w-72 sm:h-72 rounded-full border border-gold/10 pointer-events-none"></div>
+
+    <div class="relative text-center flex flex-col items-center max-w-md w-full">
+      <div class="w-20 h-20 mb-6 rounded-2xl border-2 border-gold/70 bg-charcoal/80 backdrop-blur flex items-center justify-center shadow-2xl shadow-gold/15">
+        <span class="font-serif text-4xl font-extrabold gold-shimmer">S</span>
+      </div>
+      <h1 class="font-serif text-5xl sm:text-7xl font-extrabold tracking-[0.2em] gold-shimmer mb-2">SABR</h1>
+      <div class="w-40 h-[1.5px] bg-gradient-to-r from-transparent via-gold to-transparent mb-2"></div>
+      <p class="text-xs sm:text-sm text-gold-light tracking-[0.26em] uppercase font-semibold">International Group</p>
+      <p class="text-xs text-gray-300 mt-2">Connecting Talent, Travel, Media &amp; Enterprise</p>
+
+      <div class="w-64 sm:w-72 mt-10">
+        <div class="h-1.5 w-full bg-white/15 rounded-full overflow-hidden">
+          <div id="splash-bar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light rounded-full splash-progress"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-gray-300 mt-2.5">
+          <span id="splash-countdown">Opening Login in 3s...</span>
+          <button type="button" onclick="navigateTo('login')" class="text-gold hover:text-gold-light font-bold underline underline-offset-2">Skip</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. LOGIN PAGE (Username + Password ONLY)                              -->
+  <!-- ===================================================================== -->
+  <section id="screen-login" class="hidden fade-up flex-1 flex items-center justify-center bg-gradient-to-br from-canvas via-dusty-soft to-canvas px-4 py-10">
+    <div class="w-full max-w-4xl bg-white rounded-3xl figma-shadow-lg border border-dusty/15 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <!-- Visual Side -->
+      <div class="relative hidden md:flex flex-col justify-end p-8 text-white arch-dusty overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80"
+             onerror="this.style.display='none'"
+             alt="Dubai Skyline" class="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-dusty/35"></div>
+        <div class="relative z-10 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-gold text-charcoal text-[10px] font-bold uppercase tracking-widest">SABR International Group</span>
+          <h2 class="font-serif text-3xl font-bold text-white leading-tight">One Unified Credential</h2>
+          <p class="text-xs text-gray-200 leading-relaxed">Sign in securely with your assigned User Name and Password. Your account automatically routes you to the right SABR portal.</p>
+        </div>
+      </div>
+
+      <!-- Form Side -->
+      <div class="p-8 sm:p-10 flex flex-col justify-center">
+        <div class="flex flex-col items-center mb-7">
+          <div class="font-serif text-3xl font-extrabold tracking-[0.2em] text-charcoal leading-none">SABR</div>
+          <div class="w-20 h-[1.5px] bg-gold my-1.5"></div>
+          <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-dusty">International Group</div>
+          <p class="text-xs text-gray-500 mt-3">Enter your User Name and Password</p>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-1.5">User Name</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-dusty absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-user" type="text" required autocomplete="username" placeholder="Enter your username" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-canvas focus:bg-white focus:border-dusty outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold text-charcoal uppercase tracking-wider">Password</label>
+              <button type="button" onclick="openForgotModal()" class="text-xs font-semibold text-dusty hover:text-charcoal underline underline-offset-2">Forgot Password?</button>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-dusty absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-pass" type="password" required placeholder="Enter your password" class="w-full pl-10 pr-11 py-3 rounded-xl border border-gray-200 bg-canvas focus:bg-white focus:border-dusty outline-none text-sm transition" />
+              <button type="button" onclick="togglePassword('login-pass')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-charcoal">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-charcoal hover:bg-dusty text-gold font-bold text-sm tracking-wide shadow-md transition">Login</button>
+
+          <details class="rounded-xl bg-gold-soft/70 border border-gold/30 px-3 py-2 text-[11px] text-charcoal">
+            <summary class="cursor-pointer font-bold">Demo accounts (remove before going live)</summary>
+            <ul class="mt-1.5 space-y-0.5 leading-relaxed">
+              <li><b>Candidate:</b> candidate / Candidate@123</li>
+              <li><b>Employer:</b> employer / Employer@123</li>
+              <li><b>SABR HR staff:</b> hrstaff / Staff@123</li>
+              <li><b>Other sector staff (Cafeteria):</b> cafestaff / Staff@123</li>
+              <li><b>SABR Group Admin:</b> admin / Admin@123</li>
+            </ul>
+          </details>
+
+          <div class="relative flex items-center justify-center my-2">
+            <div class="border-t border-gray-200 w-full"></div>
+            <span class="bg-white px-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">New Account</span>
+            <div class="border-t border-gray-200 w-full"></div>
+          </div>
+
+          <button type="button" onclick="navigateTo('signup')" class="w-full py-3 rounded-xl border-2 border-dusty/25 hover:border-gold bg-dusty-soft/60 hover:bg-gold-soft text-charcoal font-bold text-sm transition">
+            Sign Up / Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SIGN UP PAGE (Candidates | Employer | SABR Group Staff)            -->
+  <!-- ===================================================================== -->
+  <section id="screen-signup" class="hidden fade-up flex-1 flex items-center justify-center bg-gradient-to-br from-canvas via-dusty-soft to-canvas px-4 py-8">
+    <div class="w-full max-w-2xl bg-white rounded-3xl figma-shadow-lg border border-dusty/15 overflow-hidden">
+      <div class="bg-dusty px-8 pt-6 pb-5 text-center relative">
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold via-gold-light to-gold"></div>
+        <div class="font-serif text-xl font-bold tracking-[0.2em] text-white leading-none">SABR</div>
+        <div class="w-16 h-[1.5px] bg-gold mx-auto my-1"></div>
+        <div class="text-[9px] font-bold tracking-[0.22em] uppercase text-gold-light">International Group</div>
+        <p class="text-xs text-gray-200 mt-2">Create Account — Select your portal role below</p>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- 3-Way Tab Selector -->
+        <div class="grid grid-cols-3 bg-dusty-soft p-1.5 rounded-2xl border border-dusty/20 mb-6 gap-1">
+          <button type="button" onclick="setSignupTab('candidate')" data-st="candidate" class="st-tab py-2.5 px-2 rounded-xl text-xs font-bold transition bg-charcoal text-gold shadow-sm">Candidates</button>
+          <button type="button" onclick="setSignupTab('employer')" data-st="employer" class="st-tab py-2.5 px-2 rounded-xl text-xs font-bold transition text-charcoal hover:bg-white/60">Employer</button>
+          <button type="button" onclick="setSignupTab('staff')" data-st="staff" class="st-tab py-2.5 px-2 rounded-xl text-xs font-bold transition text-charcoal hover:bg-white/60">SABR Group Staff</button>
+        </div>
+
+        <form onsubmit="handleSignup(event)" class="space-y-4">
+          <!-- Candidate Fields -->
+          <div id="su-candidate" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              <input type="tel" placeholder="UAE Mobile / WhatsApp" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              <input type="text" placeholder="Target Job Title" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" placeholder="Choose User Name" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              <input type="password" placeholder="Choose Password" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+          </div>
+
+          <!-- Employer Fields -->
+          <div id="su-employer" class="hidden space-y-4">
+            <input type="text" placeholder="Company Name" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" placeholder="HR Contact Person" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              <input type="text" placeholder="Trade License No." class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="email" placeholder="Business Email" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              <input type="tel" placeholder="Company Phone" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" placeholder="Choose User Name" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              <input type="password" placeholder="Choose Password" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+          </div>
+
+          <!-- SABR Group Staff Fields -->
+          <div id="su-staff" class="hidden space-y-4">
+            <div class="p-3 rounded-xl bg-gold-soft border border-gold/40 text-xs text-charcoal flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-gold-dark shrink-0"></i>
+              <span>Official <strong>SABR Group Staff Registration</strong> for all 15 sectors.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Staff Name</label>
+                <input type="text" placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Staff ID</label>
+                <input type="text" placeholder="e.g. SABR-EMP-1024" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Staff Mail ID</label>
+              <input type="email" placeholder="staff.name@sabrgroup.ae" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Username</label>
+                <input type="text" placeholder="Choose username" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Password</label>
+                <input type="password" placeholder="Choose password" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Sector (All 15)</label>
+                <select id="su-staff-sector" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Department / Job Role</label>
+                <select id="su-staff-dept" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty"></select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm shadow-md transition">
+            Create an Account
+          </button>
+
+          <p class="text-center text-xs text-gray-500 pt-1">
+            Already registered?
+            <button type="button" onclick="navigateTo('login')" class="font-bold text-dusty underline underline-offset-2 ml-1">Back to Login</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED PORTAL SHELL                                                   -->
+  <!-- ===================================================================== -->
+  <div id="portal-shell" class="hidden flex-1 flex flex-col min-h-screen">
+
+    <!-- Unified Top Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-dusty/15 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Unified Brand Logo: SABR / thin gold line / International Group -->
+        <button type="button" onclick="goSubPage('home')" class="flex flex-col items-start shrink-0 leading-none group">
+          <span class="font-serif text-xl sm:text-2xl font-extrabold tracking-[0.2em] text-charcoal group-hover:text-dusty transition">SABR</span>
+          <span class="w-full h-[1.5px] bg-gold my-1"></span>
+          <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.18em] uppercase text-dusty">International Group</span>
+        </button>
+
+        <!-- Center Navigation -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-5 text-xs font-semibold"></nav>
+
+        <!-- Right Controls: Notification Bell + 3-Line Drawer -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="user-chip" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg bg-dusty-soft text-[11px] font-bold text-charcoal max-w-[220px] truncate"></span>
+          <button type="button" onclick="openNotificationsModal()" aria-label="Notifications" class="relative w-9 h-9 rounded-lg bg-dusty-soft hover:bg-gold-soft text-charcoal flex items-center justify-center transition">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-gold text-charcoal text-[9px] font-extrabold flex items-center justify-center border border-white">2</span>
+          </button>
+          <button type="button" onclick="toggleDrawer(true)" aria-label="Open menu" class="w-9 h-9 rounded-lg bg-dusty-soft hover:bg-gold-soft flex flex-col justify-center items-center gap-1 transition">
+            <span class="w-4 h-[1.5px] bg-charcoal rounded-full"></span>
+            <span class="w-4 h-[1.5px] bg-dusty rounded-full"></span>
+            <span class="w-4 h-[1.5px] bg-charcoal rounded-full"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-out 3-Line Drawer -->
+    <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-charcoal/50 backdrop-blur-[2px] z-50 hidden opacity-0"></div>
+    <aside id="side-drawer" class="fixed top-0 right-0 bottom-0 w-72 bg-charcoal text-white z-[55] transform translate-x-full shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
+        <div class="flex flex-col items-start leading-none">
+          <span class="font-serif text-lg font-extrabold tracking-[0.2em] text-white">SABR</span>
+          <span class="w-20 h-[1.5px] bg-gold my-1"></span>
+          <span class="text-[8px] font-bold tracking-[0.18em] uppercase text-gold-light">International Group</span>
+        </div>
+        <button type="button" onclick="toggleDrawer(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-gold hover:text-charcoal flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <nav id="drawer-nav" class="p-3 space-y-1 flex-1 overflow-y-auto"></nav>
+      <div class="p-3 border-t border-white/10">
+        <button type="button" onclick="signOut()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-red-500/20 text-red-300 text-xs font-bold transition flex items-center justify-center gap-2">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Dynamic Portal Content -->
+    <main id="portal-content" class="flex-1"></main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-charcoal text-gray-300 border-t border-gold/30 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div class="flex flex-col items-center sm:items-start leading-none">
+          <span class="font-serif text-lg font-extrabold tracking-[0.2em] text-white">SABR</span>
+          <span class="w-20 h-[1.5px] bg-gold my-1"></span>
+          <span class="text-[8px] font-bold tracking-[0.18em] uppercase text-gold-light">International Group</span>
+        </div>
+        <p class="text-xs text-gray-300 font-medium">All Rights Reserved By <span class="text-gold">SABR Intl Group</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- REUSABLE MODAL -->
+  <div id="modal-overlay" onclick="closeModal()" class="fixed inset-0 bg-charcoal/65 backdrop-blur-[2px] z-[80] hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden border border-gold/40 fade-up">
+      <div class="bg-charcoal text-white px-6 py-4 flex items-center justify-between border-b border-gold/30 shrink-0">
+        <div>
+          <h3 id="modal-title" class="font-serif font-bold text-lg text-gold">Details</h3>
+          <p id="modal-subtitle" class="text-[11px] text-gray-300 hidden"></p>
+        </div>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-gold hover:text-charcoal flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden">
+    <div class="bg-charcoal text-white border border-gold/70 px-5 py-2.5 rounded-full shadow-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+      <span id="toast-msg">Done</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT STATE, DATA & CONTROLLERS                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------- MASTER DATA ----------
+    const SECTORS = [
+      { name: 'SABR HR Consultancy', live: true },
+      { name: 'SABR Tours and Travels', live: true },
+      { name: 'SABR E-Service/Typing', live: false },
+      { name: 'SABR Cafeteria', live: false },
+      { name: 'SABR Technical', live: false },
+      { name: 'SABR Facilities Management', live: false },
+      { name: 'SABR Import and Export', live: false },
+      { name: 'SABR Real Estate and Developer', live: false },
+      { name: 'SABR IT Technologies', live: false },
+      { name: 'SABR Manufacturing', live: false },
+      { name: 'SABR Retails', live: false },
+      { name: 'SABR Media', live: false },
+      { name: 'SABR Automotive', live: false },
+      { name: 'SABR Finance', live: false },
+      { name: 'SABR Life Style', live: false }
+    ];
+
+    const DEPARTMENTS = [
+      'Executive Management',
+      'HR & Recruitment',
+      'Administration',
+      'Operations',
+      'Sales & Business Development',
+      'Finance & Accounting',
+      'Marketing & Media',
+      'IT & Software',
+      'Customer Service',
+      'Legal & PRO',
+      'Logistics & Travel Desk',
+      'Facilities & Maintenance',
+      'Procurement',
+      'Quality Assurance'
+    ];
+
+    const SOCIAL_PLATFORMS = [
+      { id: 'instagram', label: 'Instagram', bg: 'bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white', placeholder: 'https://instagram.com/yourbrand', svg: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
+      { id: 'facebook', label: 'Facebook', bg: 'bg-[#1877F2] text-white', placeholder: 'https://facebook.com/yourbrand', svg: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>` },
+      { id: 'youtube', label: 'YouTube', bg: 'bg-[#FF0000] text-white', placeholder: 'https://youtube.com/@yourbrand', svg: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>` },
+      { id: 'snapchat', label: 'Snapchat', bg: 'bg-[#FFFC00] text-charcoal border border-black/10', placeholder: 'https://snapchat.com/add/yourbrand', svg: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg>` },
+      { id: 'tiktok', label: 'TikTok', bg: 'bg-charcoal text-white', placeholder: 'https://tiktok.com/@yourbrand', svg: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>` },
+      { id: 'linkedin', label: 'LinkedIn', bg: 'bg-[#0A66C2] text-white', placeholder: 'https://linkedin.com/company/yourbrand', svg: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>` },
+      { id: 'x', label: 'X / Twitter', bg: 'bg-black text-white', placeholder: 'https://x.com/yourbrand', svg: `<svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>` }
+    ];
+
+    const MARKET_FEED = [
+      { label: 'DFM', val: '4,628.40', chg: '+0.84%', up: true },
+      { label: 'ADX', val: '9,412.15', chg: '+0.32%', up: true },
+      { label: 'GOLD (AED/g)', val: '312.50', chg: '+1.12%', up: true },
+      { label: 'SILVER', val: '$31.42', chg: '+0.48%', up: true },
+      { label: 'BTC/USD', val: '$98,420', chg: '+2.34%', up: true },
+      { label: 'ETH/USD', val: '$3,418', chg: '-0.62%', up: false }
+    ];
+
+    // Live CMS state editable from SABR Group Admin -> No-Code UI/UX CMS
+    let cmsData = {
+      visionTitle: 'Company Vision',
+      visionImg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+      visionText: 'Our vision at SABR International Group is to become the most respected, innovative, and transparently governed multi-sector enterprise originating from the United Arab Emirates and extending across the Gulf and global markets. We envision an ecosystem where talent placement, international travel, digital media advertising, facility management, technical engineering, and corporate advisory converge under one trusted digital architecture.',
+      missionTitle: 'Company Mission',
+      missionImg: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+      missionText: 'Our mission is to act as the dependable, high-integrity bridge connecting global talent, premier UAE employers, travelers, and commercial brands through seamless digital portals and attentive human stewardship.',
+      valueTitle: 'Company Values',
+      valueImg: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80',
+      valueText: 'Every decision inside SABR International Group is anchored in five non-negotiable core values: Patience (Sabr), Integrity, Confidentiality, Excellence, and Mutual Growth.'
+    };
+
+    // 5-Second Auto-Sliding Advertisement Banners with Social Links
+    let adSlides = [
+      {
+        brand: 'Emirates Business Hub',
+        sector: 'Real Estate & Setup',
+        desc: 'Serviced offices, trade license setup & PRO services in Deira and Business Bay Dubai.',
+        mediaType: 'Image',
+        url: 'https://example.com',
+        img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
+        socials: {
+          instagram: 'https://instagram.com',
+          facebook: 'https://facebook.com',
+          youtube: 'https://youtube.com',
+          linkedin: 'https://linkedin.com',
+          x: 'https://x.com'
+        }
+      },
+      {
+        brand: 'Al Najma Technical Academy',
+        sector: 'Education & Training',
+        desc: 'UAE-certified HVAC, electrical & facility safety courses for skilled GCC professionals.',
+        mediaType: 'Video',
+        url: 'https://example.org',
+        img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=80',
+        socials: {
+          instagram: 'https://instagram.com',
+          tiktok: 'https://tiktok.com',
+          youtube: 'https://youtube.com',
+          snapchat: 'https://snapchat.com'
+        }
+      },
+      {
+        brand: 'Gulf Luxury Motors',
+        sector: 'Automotive',
+        desc: 'Corporate fleet leasing and executive SUVs across Dubai, Abu Dhabi & Sharjah.',
+        mediaType: 'Image',
+        url: 'https://example.net',
+        img: 'https://images.unsplash.com/photo-1503376780353-7e6692767470?auto=format&fit=crop&w=700&q=80',
+        socials: {
+          instagram: 'https://instagram.com',
+          facebook: 'https://facebook.com',
+          snapchat: 'https://snapchat.com',
+          tiktok: 'https://tiktok.com',
+          linkedin: 'https://linkedin.com'
+        }
+      }
+    ];
+
+    const tourSlides = [
+      { title: 'Dubai & Abu Dhabi Explorer', duration: '5 Days / 4 Nights', price: 'AED 1,499', tag: 'UAE', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&q=80' },
+      { title: 'Istanbul & Cappadocia Escape', duration: '6 Days / 5 Nights', price: 'AED 2,890', tag: 'Turkey', img: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=80' },
+      { title: 'London Royal Heritage Tour', duration: '7 Days / 6 Nights', price: 'AED 4,250', tag: 'UK', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    // Live Draft for Real-Time Media Portal Banner Preview
+    let adDraft = {
+      brand: 'Your Brand Name',
+      sector: 'SABR Media',
+      desc: 'Write your short brand description (up to 50 words). Clicking any social icon redirects straight to your page.',
+      mediaType: 'Image',
+      img: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80',
+      socials: {
+        instagram: 'https://instagram.com/yourbrand',
+        facebook: 'https://facebook.com/yourbrand',
+        youtube: 'https://youtube.com/@yourbrand',
+        snapchat: '',
+        tiktok: 'https://tiktok.com/@yourbrand',
+        linkedin: '',
+        x: ''
+      }
+    };
+
+    // Live Back-End Database Tables
+    let db = {
+      applications: [
+        { id: 'APP-101', name: 'Syed', jobTitle: 'Facility Technician (HVAC)', email: 'syed.tech@example.com', phone: '+971 50 482 1190', docs: 'Photo, CV, Edu Cert, Career Cert, Passport', status: 'Approved' },
+        { id: 'APP-102', name: 'Tariq Mahmood', jobTitle: 'Hospitality Supervisor', email: 'tariq.m@example.com', phone: '+971 55 310 8821', docs: 'Photo, CV, Passport', status: 'Pending' }
+      ],
+      vacancies: [
+        { id: 'VAC-01', title: 'Facility Technician (HVAC)', company: 'Al Najma Al Fareed Facility Management', location: 'Dubai', vacancies: 8, salary: 'AED 2,800 + Benefits', deadline: '2027-02-28', tradeLicense: 'CN-2948102', benefits: 'Accommodation, Food, Medical Insurance' },
+        { id: 'VAC-02', title: 'Hospitality Supervisor', company: 'Pearl Suites Hospitality LLC', location: 'Abu Dhabi', vacancies: 3, salary: 'AED 5,200 + Benefits', deadline: '2027-03-15', tradeLicense: 'ADM-774109', benefits: 'Housing Allowance, Meals on Duty' }
+      ],
+      ads: adSlides,
+      flights: [
+        { id: 'EK 531', airline: 'Emirates', route: 'DXB → COK', dep: '08:40', dur: '3h 35m', price: 'AED 1,240', stops: 'Direct' },
+        { id: 'EY 268', airline: 'Etihad Airways', route: 'AUH → COK', dep: '13:15', dur: '3h 40m', price: 'AED 1,180', stops: 'Direct' },
+        { id: 'FZ 439', airline: 'flydubai', route: 'DXB → BOM', dep: '21:10', dur: '3h 05m', price: 'AED 890', stops: 'Direct' }
+      ],
+      users: [
+        { id: 'USR-01', name: 'Admin Executive', role: 'ADMIN / MD / CEO / CFO', email: 'admin@sabrgroup.ae', status: 'Active' },
+        { id: 'USR-02', name: 'Fatima Al Suwaidi', role: 'HR Specialist', email: 'fatima.hr@sabrgroup.ae', status: 'Active' }
+      ]
+    };
+
+    let notifications = [
+      { id: 1, target: 'ALL SECTORS', title: 'Q1 2027 Executive Review', time: 'Today, 09:00 AM', desc: 'MD & CEO quarterly alignment meeting across all 15 sectors.' },
+      { id: 2, target: 'SABR HR Consultancy', title: 'Syed Documents Verified', time: '14 mins ago', desc: 'All 5 onboarding documents approved for Al Najma Al Fareed.' }
+    ];
+
+    // Global State
+    let currentPortal = 'candidate';
+    let currentSubPage = 'home';
+    let selectedJob = null;
+    let bookingTripType = 'round';
+    let docsToggle = 'candidates';
+    let mediaSourceType = 'Image';
+    let adminMainTab = 'sectors';
+    let dbActiveTable = 'applications';
+    let dbSearch = '';
+    let adIdx = 0;
+    let tourIdx = 0;
+    let splashTimer = null;
+    let splashInterval = null;
+    let carouselTimer = null;
+
+    // ---------- RELIABLE GLOBAL NAVIGATION ----------
+    function navigateTo(view, subPage = 'home') {
+      clearSplash();
+      ['screen-splash', 'screen-login', 'screen-signup', 'portal-shell'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      document.querySelectorAll('.fp-btn').forEach(b => {
+        if (b.dataset.fp === view) {
+          b.classList.add('bg-gold', 'text-charcoal', 'font-bold');
+          b.classList.remove('bg-white/10');
+        } else {
+          b.classList.remove('bg-gold', 'text-charcoal', 'font-bold');
+          if (!['hr', 'group'].includes(b.dataset.fp)) b.classList.add('bg-white/10');
+        }
+      });
+
+      if (view === 'splash') {
+        document.getElementById('screen-splash').classList.remove('hidden');
+        startSplash();
+      } else if (view === 'login' || view === 'signup') {
+        document.getElementById('screen-' + view).classList.remove('hidden');
+      } else {
+        currentPortal = view;
+        currentSubPage = subPage || 'home';
+        document.getElementById('portal-shell').classList.remove('hidden');
+        renderHeaderAndDrawer();
+        renderPortalContent();
+      }
+      updateBadges();
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goSubPage(page) {
+      currentSubPage = page;
+      renderHeaderAndDrawer();
+      renderPortalContent();
+      toggleDrawer(false);
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMediaPortal() {
+      navigateTo('media', 'submit-ad');
+    }
+
+    function openBookingPortal() {
+      navigateTo('booking', 'flight');
+    }
+
+    // ---------- 3-SECOND SPLASH ----------
+    function startSplash() {
+      clearSplash();
+      const bar = document.getElementById('splash-bar');
+      const txt = document.getElementById('splash-countdown');
+      if (bar) { bar.classList.remove('splash-progress'); void bar.offsetWidth; bar.classList.add('splash-progress'); }
+      let s = 3;
+      if (txt) txt.textContent = `Opening Login in ${s}s...`;
+      splashInterval = setInterval(() => { s -= 1; if (s > 0 && txt) txt.textContent = `Opening Login in ${s}s...`; }, 1000);
+      splashTimer = setTimeout(() => { clearSplash(); navigateTo('login'); }, 3000);
+    }
+    function clearSplash() {
+      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+      if (splashInterval) { clearInterval(splashInterval); splashInterval = null; }
+    }
+
+    // ---------- SOCIAL LINKS RENDERER ----------
+    function renderSocialIconBar(socials = {}) {
+      const active = SOCIAL_PLATFORMS.filter(p => socials[p.id] && socials[p.id].trim() !== '');
+      if (!active.length) {
+        return `<span class="text-[10px] text-gray-400 italic">No social links attached</span>`;
+      }
+      return active.map(p => `
+        <a href="${socials[p.id]}" target="_blank" rel="noopener noreferrer" title="Visit ${p.label}" class="w-7 h-7 rounded-lg ${p.bg} flex items-center justify-center shadow-sm hover:scale-110 transition">
+          ${p.svg}
+        </a>`).join('');
+    }
+
+    // ---------- FIT-TO-SCREEN SQUARE ADVERTISEMENT BANNER CARD ----------
+    function renderCompactAdCard(ad, showControls = false) {
+      const isVideo = ad.mediaType === 'Video';
+      return `
+        <div class="w-full max-w-[330px] mx-auto bg-white rounded-2xl border border-dusty/15 figma-card overflow-hidden flex flex-col">
+          <!-- 1:1 Square Media Frame -->
+          <div class="relative aspect-square w-full bg-charcoal overflow-hidden">
+            <img src="${ad.img}" onerror="this.src='https://placehold.co/400x400/2A2B31/D4AF37?text=${encodeURIComponent(ad.brand || 'Ad')}'" class="w-full h-full object-cover" alt="${ad.brand}" />
+            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-gold text-charcoal text-[9px] font-extrabold uppercase tracking-wider shadow">SABR Ad</span>
+              <span class="px-2 py-0.5 rounded-full bg-charcoal/80 text-white text-[9px] font-semibold flex items-center gap-1">
+                ${isVideo ? '<i data-lucide="play" class="w-2.5 h-2.5 fill-current"></i> Video' : 'Image'}
+              </span>
+            </div>
+            ${showControls ? `
+            <div class="absolute bottom-2.5 right-2.5 flex gap-1">
+              <button type="button" onclick="stepAd(-1)" class="w-7 h-7 rounded-full bg-charcoal/80 hover:bg-gold hover:text-charcoal text-white flex items-center justify-center transition"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+              <button type="button" onclick="stepAd(1)" class="w-7 h-7 rounded-full bg-charcoal/80 hover:bg-gold hover:text-charcoal text-white flex items-center justify-center transition"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+            </div>` : ''}
+          </div>
+
+          <!-- Social Media Platform Template Bar -->
+          <div class="px-3.5 py-2.5 bg-dusty-soft/70 border-b border-dusty/10 flex items-center justify-between gap-2">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-dusty shrink-0">Follow:</span>
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">${renderSocialIconBar(ad.socials)}</div>
+          </div>
+
+          <!-- Brand Name + Description -->
+          <div class="p-3.5 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif text-base font-bold text-charcoal leading-tight">${ad.brand || 'Brand Name'}</h4>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-canvas border border-gray-200 text-gray-500 shrink-0">${ad.sector || 'Media'}</span>
+            </div>
+            <p class="text-[11px] text-gray-600 leading-relaxed line-clamp-3">${ad.desc || 'Description preview will appear here.'}</p>
+            <div class="pt-2 mt-1 border-t border-gray-100 flex items-center justify-between">
+              <span class="text-[10px] text-gray-400 font-medium">${showControls ? 'Auto-slide 5s' : 'Live Preview'}</span>
+              <button type="button" onclick="openMediaPortal()" class="px-3 py-1.5 rounded-lg bg-charcoal hover:bg-dusty text-gold text-[10px] font-bold transition inline-flex items-center gap-1">
+                <span>To Advertise Here</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // ---------- COMPACT TOUR BANNER CARD ----------
+    function renderCompactTourCard(t) {
+      return `
+        <div class="w-full max-w-[330px] mx-auto bg-white rounded-2xl border border-dusty/15 figma-card overflow-hidden flex flex-col">
+          <div class="relative aspect-square w-full bg-charcoal overflow-hidden">
+            <img src="${t.img}" onerror="this.src='https://placehold.co/400x400/352944/D4AF37?text=${encodeURIComponent(t.title)}'" class="w-full h-full object-cover" alt="${t.title}" />
+            <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-dusty text-white border border-gold/40 text-[9px] font-bold uppercase">SABR Tours</span>
+              <span class="px-2 py-0.5 rounded-full bg-charcoal/80 text-gold text-[9px] font-bold">${t.tag}</span>
+            </div>
+            <div class="absolute bottom-2.5 right-2.5 flex gap-1">
+              <button type="button" onclick="stepTour(-1)" class="w-7 h-7 rounded-full bg-charcoal/80 hover:bg-gold hover:text-charcoal text-white flex items-center justify-center transition"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+              <button type="button" onclick="stepTour(1)" class="w-7 h-7 rounded-full bg-charcoal/80 hover:bg-gold hover:text-charcoal text-white flex items-center justify-center transition"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <div class="px-3.5 py-2.5 bg-gold-soft/70 border-b border-gold/20 flex items-center justify-between">
+            <span class="text-[10px] font-bold text-charcoal">${t.duration}</span>
+            <span class="text-xs font-extrabold text-dusty">From ${t.price}</span>
+          </div>
+          <div class="p-3.5 flex flex-col gap-1.5 flex-1 justify-between">
+            <div>
+              <h4 class="font-serif text-base font-bold text-charcoal leading-tight">${t.title}</h4>
+              <p class="text-[11px] text-gray-600 mt-1">IATA-supported flights, curated hotels &amp; visa assistance.</p>
+            </div>
+            <div class="pt-2 mt-1 border-t border-gray-100 flex items-center justify-between">
+              <span class="text-[10px] text-gray-400 font-medium">Auto-slide 5s</span>
+              <button type="button" onclick="openBookingPortal()" class="px-3 py-1.5 rounded-lg bg-gold hover:bg-gold-light text-charcoal text-[10px] font-bold transition inline-flex items-center gap-1">
+                <span>Book Flight</span><i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // ---------- 5-SECOND AUTO-SLIDING CAROUSELS ----------
+    function startCarousels() {
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        adIdx = (adIdx + 1) % adSlides.length;
+        tourIdx = (tourIdx + 1) % tourSlides.length;
+        refreshCarouselDOM();
+      }, 5000);
+    }
+    function stepAd(d) { adIdx = (adIdx + d + adSlides.length) % adSlides.length; refreshCarouselDOM(); }
+    function stepTour(d) { tourIdx = (tourIdx + d + tourSlides.length) % tourSlides.length; refreshCarouselDOM(); }
+    function refreshCarouselDOM() {
+      const a = document.getElementById('carousel-ad-slot');
+      if (a) a.innerHTML = renderCompactAdCard(adSlides[adIdx] || adSlides[0], true);
+      const t = document.getElementById('carousel-tour-slot');
+      if (t) t.innerHTML = renderCompactTourCard(tourSlides[tourIdx] || tourSlides[0]);
+      lucide.createIcons();
+    }
+
+    function renderDualSquareCarousels(showTour = true) {
+      return `
+        <div class="flex flex-wrap justify-center items-start gap-6">
+          <div id="carousel-ad-slot" class="w-full max-w-[330px]">${renderCompactAdCard(adSlides[adIdx] || adSlides[0], true)}</div>
+          ${showTour ? `<div id="carousel-tour-slot" class="w-full max-w-[330px]">${renderCompactTourCard(tourSlides[tourIdx] || tourSlides[0])}</div>` : ''}
+        </div>`;
+    }
+
+    function renderCompactTicker() {
+      const row = MARKET_FEED.map(m => `<span class="inline-flex items-center gap-1.5 shrink-0"><span class="text-gold font-bold">${m.label}</span><span class="text-white font-semibold">${m.val}</span><span class="${m.up?'text-emerald-400':'text-red-400'} font-semibold">${m.up?'▲':'▼'} ${m.chg}</span></span>`).join('<span class="text-white/20">•</span>');
+      return `<div class="rounded-xl bg-charcoal text-white border border-gold/30 overflow-hidden flex items-center h-9 text-[11px]"><div class="bg-gold text-charcoal px-3 h-full flex items-center gap-1.5 font-extrabold uppercase tracking-wider shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-charcoal animate-ping"></span><span>Market Place</span></div><div class="ticker-wrap flex-1 px-3"><div class="ticker-track flex items-center gap-6 pr-6">${row}<span class="text-white/20">•</span>${row}</div></div></div>`;
+    }
+
+    // ---------- NAVIGATION & DRAWER ----------
+    function getNavItems() {
+      const map = {
+        candidate: [{id:'home',label:'Home'},{id:'about',label:'About'},{id:'sectors',label:'Sectors'},{id:'career',label:'Career'},{id:'tours',label:'Tours'},{id:'service',label:'Service'},{id:'faq',label:'FAQ'},{id:'contact',label:'Contact'}],
+        employer: [{id:'home',label:'Home'},{id:'about',label:'About'},{id:'sectors',label:'Sectors'},{id:'hiring',label:'Hiring'},{id:'tours',label:'Tours'},{id:'service',label:'Service'},{id:'faq',label:'FAQ'},{id:'contact',label:'Contact'}],
+        booking: [{id:'exit',label:'← Back'},{id:'home',label:'Home'},{id:'flight',label:'Flight Search'},{id:'about',label:'About'},{id:'service',label:'Service'},{id:'contact',label:'Contact'}],
+        hr: [{id:'home',label:'Home'},{id:'cerm',label:'CERM'},{id:'docs',label:'Documents Controlling'},{id:'expansion',label:'Future Expansion'},{id:'service',label:'Service'},{id:'contact',label:'Contact'}],
+        sector: [{id:'home',label:'Dashboard'},{id:'employees',label:'Employees'},{id:'contact',label:'Contact'}],
+        media: [{id:'exit',label:'← Back'},{id:'home',label:'Home'},{id:'submit-ad',label:'Submit Ad'},{id:'about',label:'About'},{id:'service',label:'Service'},{id:'contact',label:'Contact'}],
+        group: [{id:'home',label:'Admin Control Panel'},{id:'contact',label:'Contact'}]
+      };
+      let items = map[currentPortal] || map.candidate;
+      if (currentUser && currentUser.role === 'admin' && ['hr','sector','candidate','employer'].includes(currentPortal)) {
+        items = [{id:'exit',label:'← Admin Panel'}, ...items];
+      }
+      return items;
+    }
+
+    function renderHeaderAndDrawer() {
+      const items = getNavItems();
+      document.getElementById('desktop-nav').innerHTML = items.map(it => `<button type="button" onclick="goSubPage('${it.id}')" class="py-1 whitespace-nowrap transition ${currentSubPage===it.id?'text-dusty border-b-2 border-gold font-bold':'text-charcoal hover:text-dusty'}">${it.label}</button>`).join('');
+      document.getElementById('drawer-nav').innerHTML = items.map(it => `<button type="button" onclick="goSubPage('${it.id}')" class="w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold transition ${currentSubPage===it.id?'bg-gold text-charcoal font-bold':'text-gray-200 hover:bg-white/10'}">${it.label}</button>`).join('');
+    }
+
+    function toggleDrawer(open) {
+      const d = document.getElementById('side-drawer'), b = document.getElementById('drawer-backdrop');
+      if (open) { b.classList.remove('hidden'); requestAnimationFrame(() => { b.classList.remove('opacity-0'); d.classList.remove('translate-x-full'); }); }
+      else { b.classList.add('opacity-0'); d.classList.add('translate-x-full'); setTimeout(() => b.classList.add('hidden'), 260); }
+    }
+
+    function updateBadges() {
+      const n = document.getElementById('notif-badge');
+      if (n) n.textContent = notifications.length;
+    }
+
+    // ---------- SHARED SECTIONS ----------
+    function renderVisionMissionValue() {
+      const cards = [
+        { title: cmsData.visionTitle, img: cmsData.visionImg, text: cmsData.visionText, icon: 'eye' },
+        { title: cmsData.missionTitle, img: cmsData.missionImg, text: cmsData.missionText, icon: 'target' },
+        { title: cmsData.valueTitle, img: cmsData.valueImg, text: cmsData.valueText, icon: 'award' }
+      ];
+      return `<div class="space-y-6">${cards.map((c, idx) => `
+        <div class="bg-white rounded-3xl border border-dusty/15 figma-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-4 relative min-h-[200px] arch-dusty ${idx%2===1?'lg:order-2':''}">
+            <img src="${c.img}" onerror="this.style.display='none'" alt="${c.title}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent flex flex-col justify-end p-6 text-white">
+              <div class="w-10 h-10 rounded-xl bg-gold/20 border border-gold/50 text-gold flex items-center justify-center mb-3"><i data-lucide="${c.icon}" class="w-5 h-5"></i></div>
+              <h3 class="font-serif text-2xl font-bold">${c.title}</h3>
+            </div>
+          </div>
+          <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-center"><p class="text-sm text-gray-600 leading-[1.85]">${c.text}</p></div>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderServiceDetails() {
+      const hrBtn = currentPortal === 'employer' ? "goSubPage('hiring')" : "goSubPage('career')";
+      const hrLbl = currentPortal === 'employer' ? 'Post a Vacancy' : 'View Careers';
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl border border-dusty/15 figma-card overflow-hidden">
+            <div class="relative h-40 arch-dusty flex items-end p-7 text-white"><h2 class="font-serif text-3xl font-bold">SABR HR Consultancy</h2></div>
+            <div class="p-7 text-sm text-gray-600 leading-[1.85] space-y-4">
+              <p>SABR HR Consultancy is the trusted intermediate recruitment and workforce advisory partner connecting visionary UAE employers with qualified global talent. Every vacancy, candidate document package, interview schedule, visa submission, IATA-supported flight booking via SABR Tours and Travels, and post-joining follow-up is centrally tracked inside our encrypted CERM portal.</p>
+              <button type="button" onclick="${hrBtn}" class="px-5 py-2.5 rounded-xl bg-charcoal text-gold text-xs font-bold">${hrLbl} →</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl border border-gold/30 figma-card overflow-hidden">
+            <div class="relative h-40 arch-gold flex items-end p-7 text-white"><h2 class="font-serif text-3xl font-bold">SABR Tours and Travels</h2></div>
+            <div class="p-7 text-sm text-gray-600 leading-[1.85] space-y-4">
+              <p>SABR Tours and Travels delivers dependable, IATA-supported corporate and leisure travel services across 40+ global destinations, seamlessly integrated with SABR HR mobilization.</p>
+              <button type="button" onclick="openBookingPortal()" class="px-5 py-2.5 rounded-xl bg-gold text-charcoal text-xs font-bold">Book a Flight →</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl border border-dusty/15 figma-card overflow-hidden">
+            <div class="relative h-40 arch-dusty flex items-end p-7 text-white"><h2 class="font-serif text-3xl font-bold">SABR Media</h2></div>
+            <div class="p-7 text-sm text-gray-600 leading-[1.85] space-y-4">
+              <p>SABR Media publishes brand advertisements as square banners across the SABR portals, with clickable social links (Instagram, Facebook, YouTube, Snapchat, TikTok, LinkedIn and X) so customers reach your pages in one tap.</p>
+              <button type="button" onclick="openMediaPortal()" class="px-5 py-2.5 rounded-xl bg-charcoal text-gold text-xs font-bold">To Advertise Here →</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderSharedContact() {
+      const isCandidate = currentPortal === 'candidate';
+      const sectorOptions = isCandidate
+        ? `<option value="SABR HR Consultancy">SABR HR Consultancy</option>`
+        : [...SECTORS.map(s => `<option value="${s.name}">${s.name}</option>`), `<option value="SABR Group">SABR Group</option>`].join('');
+      return `
+        <div class="fade-up max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-dusty">Get in Touch</span>
+            <h1 class="font-serif text-3xl font-bold text-charcoal mt-1">${isCandidate ? 'Contact SABR HR Consultancy' : 'Contact SABR International Group'}</h1>
+          </div>
+          <form onsubmit="event.preventDefault(); event.target.reset(); showToast('Inquiry submitted!');" class="bg-white rounded-3xl p-7 sm:p-9 border border-dusty/15 figma-card space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm outline-none" />
+              <input type="tel" required placeholder="Mobile / WhatsApp" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm outline-none" />
+              <select class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm outline-none">${sectorOptions}</select>
+            </div>
+            <textarea rows="4" required placeholder="Write your message..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm outline-none"></textarea>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-charcoal hover:bg-dusty text-gold font-bold text-sm transition">Submit Inquiry</button>
+          </form>
+        </div>`;
+    }
+
+    // ---------- PORTAL ROUTER ----------
+    function renderPortalContent() {
+      const c = document.getElementById('portal-content');
+      const publicSite = ['candidate', 'employer'].includes(currentPortal);
+      if (currentSubPage === 'contact') { c.innerHTML = renderSharedContact(); return; }
+      if (currentSubPage === 'service' && currentPortal !== 'group') { c.innerHTML = `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8">${renderServiceDetails()}</div>`; return; }
+      if (publicSite && currentSubPage === 'sectors') { c.innerHTML = `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8">${renderSectorsPage()}</div>`; return; }
+      if (publicSite && currentSubPage === 'tours') { c.innerHTML = `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8">${renderToursPage()}</div>`; return; }
+      if (publicSite && currentSubPage === 'faq') { c.innerHTML = `<div class="fade-up max-w-3xl mx-auto px-4 sm:px-6 py-8">${renderFaqPage()}</div>`; return; }
+
+      if (currentPortal === 'candidate') c.innerHTML = renderCandidatePortal();
+      else if (currentPortal === 'employer') c.innerHTML = renderEmployerPortal();
+      else if (currentPortal === 'booking') c.innerHTML = renderBookingPortal();
+      else if (currentPortal === 'hr') c.innerHTML = renderHRPortal();
+      else if (currentPortal === 'sector') c.innerHTML = renderSectorPortal();
+      else if (currentPortal === 'media') c.innerHTML = renderMediaPortal();
+      else c.innerHTML = renderGroupAdminPortal();
+    }
+
+    // ---------- CANDIDATES PORTAL ----------
+    function renderCandidatePortal() {
+      if (currentSubPage === 'home') {
+        return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6">${renderCompactTicker()}${renderDualSquareCarousels(true)}
+          <div class="relative rounded-3xl overflow-hidden arch-dusty text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 figma-card">
+            <div><span class="px-3 py-1 rounded-full bg-gold text-charcoal text-[10px] font-bold uppercase">Career</span><h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">Explore Verified UAE Vacancies</h2><p class="text-sm text-gray-200 mt-1">Apply securely with local document uploads up to 5MB each.</p></div>
+            <button type="button" onclick="goSubPage('career')" class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm shrink-0">View Careers →</button>
+          </div></div>`;
+      }
+      if (currentSubPage === 'about') return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8">${renderVisionMissionValue()}</div>`;
+      if (currentSubPage === 'apply' && selectedJob) {
+        return `<div class="fade-up max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+          <button type="button" onclick="goSubPage('career')" class="inline-flex items-center gap-2 text-xs font-bold text-dusty"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Vacancies</button>
+          <div class="bg-white rounded-3xl border border-dusty/15 figma-card overflow-hidden">
+            <div class="bg-charcoal text-white p-6 border-b-4 border-gold"><h1 class="font-serif text-2xl font-bold">${selectedJob.title}</h1><p class="text-xs text-gray-300 mt-1">${selectedJob.location} • ${selectedJob.salary}</p></div>
+            <form onsubmit="submitCandidateApplication(event)" class="p-6 sm:p-8 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><input id="ca-name" type="text" required placeholder="Full Name" class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" /><input id="ca-phone" type="tel" required placeholder="Mobile / WhatsApp" class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" /><input id="ca-email" type="email" required placeholder="Email Address" class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm sm:col-span-2" /></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${['Photo', 'CV', 'Educational Cert', 'Career Cert', 'Passport / Other'].map(l => `<label class="p-3 rounded-xl border border-dashed border-dusty/40 bg-dusty-soft/50 cursor-pointer flex items-center justify-between text-xs"><span class="font-bold text-charcoal">${l} (Max 5MB)</span><i data-lucide="upload" class="w-4 h-4 text-dusty"></i><input type="file" class="hidden" onchange="validateSingleFile(this,5)" /></label>`).join('')}
+              </div>
+              <textarea rows="3" placeholder="Cover Letter..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm"></textarea>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-charcoal hover:bg-dusty text-gold font-bold text-sm">Submit Application</button>
+            </form>
+          </div></div>`;
+      }
+      return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4"><h1 class="font-serif text-3xl font-bold text-charcoal">Career Vacancies</h1>
+        ${db.vacancies.map(j => `<div class="bg-white rounded-2xl p-6 border border-dusty/15 figma-card flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><div class="flex gap-2 mb-1"><span class="px-2.5 py-0.5 rounded-full bg-dusty-soft text-dusty text-[11px] font-bold">${j.location}</span><span class="px-2.5 py-0.5 rounded-full bg-gold-soft text-gold-dark text-[11px] font-bold">${j.vacancies} Vacancies</span></div><h3 class="text-lg font-bold text-charcoal">${j.title}</h3><p class="text-xs text-gray-600">${j.benefits || ''}</p><p class="text-xs font-bold text-dusty mt-1">${j.salary}</p></div><button type="button" onclick="openApplyForm('${j.id}')" class="px-6 py-2.5 rounded-xl bg-charcoal text-gold font-bold text-sm">Apply</button></div>`).join('')}</div>`;
+    }
+
+    function openApplyForm(id) { selectedJob = db.vacancies.find(j => j.id === id) || db.vacancies[0]; goSubPage('apply'); }
+    function submitCandidateApplication(e) {
+      e.preventDefault();
+      const name = document.getElementById('ca-name').value.trim();
+      db.applications.unshift({ id: 'APP-' + (100 + db.applications.length + 1), name, jobTitle: selectedJob.title, email: document.getElementById('ca-email').value.trim(), phone: document.getElementById('ca-phone').value.trim(), docs: 'Photo, CV, Edu Cert, Career Cert, Passport', status: 'Pending' });
+      updateBadges();
+      showToast('Application submitted to SABR HR Portal!');
+      goSubPage('career');
+    }
+
+    // ---------- EMPLOYER PORTAL ----------
+    function renderEmployerPortal() {
+      if (currentSubPage === 'home') return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6">${renderCompactTicker()}${renderDualSquareCarousels(true)}
+        <div class="arch-gold rounded-3xl p-7 sm:p-9 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 figma-card"><div><h2 class="font-serif text-2xl sm:text-3xl font-bold">Hire Verified UAE Talent</h2><p class="text-sm text-gray-200 mt-1">Trade License details remain strictly confidential to SABR HR.</p></div><button type="button" onclick="goSubPage('hiring')" class="px-7 py-3.5 rounded-xl bg-gold text-charcoal font-bold text-sm">Post Vacancy →</button></div></div>`;
+      if (currentSubPage === 'about') return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8">${renderVisionMissionValue()}</div>`;
+      return `<div class="fade-up max-w-3xl mx-auto px-4 sm:px-6 py-8"><div class="bg-white rounded-3xl border border-dusty/15 figma-card overflow-hidden">
+        <div class="bg-charcoal text-white p-6 border-b-4 border-gold"><h1 class="font-serif text-2xl font-bold">Post a Hiring Vacancy</h1></div>
+        <form onsubmit="submitEmployerPost(event)" class="p-6 sm:p-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><input id="ep-company" type="text" required placeholder="Company Name" class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" /><input id="ep-title" type="text" required placeholder="Job Title" class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4"><input id="ep-vac" type="number" min="1" value="5" required class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" /><input id="ep-deadline" type="date" value="2027-04-30" required class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" /><select id="ep-loc" class="px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option></select></div>
+          <input id="ep-benefits" type="text" required placeholder="Benefits (Accommodation, Food, Insurance)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm" />
+          <div class="p-3 rounded-xl bg-dusty-soft border border-dusty/20"><div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-charcoal uppercase">Trade License No.</span><span class="text-dusty">Confidential — HR Only</span></div><input id="ep-license" type="text" required placeholder="e.g. CN-2948102" class="w-full px-3 py-2 rounded-lg border border-gray-200 bg-white text-sm" /></div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gold text-charcoal font-bold text-sm">Submit Hiring Post</button>
+        </form></div></div>`;
+    }
+
+    function submitEmployerPost(e) {
+      e.preventDefault();
+      db.vacancies.unshift({ id: 'VAC-' + (db.vacancies.length + 1), title: document.getElementById('ep-title').value.trim(), company: document.getElementById('ep-company').value.trim(), location: document.getElementById('ep-loc').value, vacancies: Number(document.getElementById('ep-vac').value), salary: 'Negotiable', deadline: document.getElementById('ep-deadline').value, tradeLicense: document.getElementById('ep-license').value.trim(), benefits: document.getElementById('ep-benefits').value.trim() });
+      e.target.reset();
+      showToast('Vacancy submitted! Trade License hidden from candidates.');
+    }
+
+    // ---------- SABR BOOKING PORTAL ----------
+    function renderBookingPortal() {
+      if (currentSubPage === 'home') return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6">${renderCompactTicker()}${renderDualSquareCarousels(true)}<div class="arch-gold rounded-3xl p-7 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 figma-card"><div><span class="px-3 py-1 rounded-full bg-gold text-charcoal text-[10px] font-bold uppercase">IATA Supported</span><h2 class="font-serif text-2xl font-bold mt-2">Global Flight Booking Desk</h2></div><button type="button" onclick="goSubPage('flight')" class="px-7 py-3.5 rounded-xl bg-gold text-charcoal font-bold text-sm">Search Flights →</button></div></div>`;
+      if (currentSubPage === 'about') return `<div class="fade-up max-w-5xl mx-auto px-4 sm:px-6 py-8">${renderServiceDetails()}</div>`;
+      return `<div class="fade-up max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-dusty/15 figma-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="font-serif text-2xl font-bold text-charcoal">Flight Search</h1>
+            <div class="inline-grid grid-cols-2 bg-dusty-soft p-1 rounded-xl"><button type="button" onclick="bookingTripType='round'; renderPortalContent(); lucide.createIcons();" class="px-4 py-1.5 rounded-lg text-xs font-bold ${bookingTripType==='round'?'bg-charcoal text-gold':'text-charcoal'}">Round Trip</button><button type="button" onclick="bookingTripType='oneway'; renderPortalContent(); lucide.createIcons();" class="px-4 py-1.5 rounded-lg text-xs font-bold ${bookingTripType==='oneway'?'bg-charcoal text-gold':'text-charcoal'}">One Way</button></div>
+          </div>
+          <form onsubmit="handleFlightSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 ${bookingTripType==='round'?'lg:grid-cols-5':'lg:grid-cols-4'} gap-3">
+            <input type="text" value="Dubai (DXB)" class="px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm" />
+            <input type="text" value="Kochi (COK)" class="px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm" />
+            <input type="date" value="2027-01-15" class="px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm" />
+            ${bookingTripType==='round'?`<input type="date" value="2027-01-25" class="px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm" />`:''}
+            <button type="submit" class="py-3 rounded-xl bg-charcoal text-gold font-bold text-sm">Search Flights</button>
+          </form>
+        </div>
+        <div id="flight-results" class="space-y-3"></div>
+      </div>`;
+    }
+    function handleFlightSearch(e) {
+      e.preventDefault();
+      document.getElementById('flight-results').innerHTML = db.flights.map(f => `<div class="bg-white rounded-2xl p-5 border border-dusty/15 figma-card flex flex-wrap items-center justify-between gap-4"><div><div class="font-bold text-charcoal">${f.airline} <span class="text-xs text-gray-400">${f.id}</span></div><div class="text-xs text-dusty font-semibold">${f.route} • ${f.dep} (${f.dur}, ${f.stops})</div></div><div class="flex items-center gap-4"><span class="text-lg font-extrabold text-charcoal">${f.price}</span><button type="button" onclick="showToast('Booking request sent for ${f.id}!')" class="px-5 py-2 rounded-xl bg-gold text-charcoal font-bold text-xs">Book Now</button></div></div>`).join('');
+    }
+
+    // ---------- SABR HR PORTAL ----------
+    function renderHRPortal() {
+      if (currentSubPage === 'home') return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6">${renderCompactTicker()}${renderDualSquareCarousels(true)}
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button type="button" onclick="goSubPage('cerm')" class="p-6 rounded-3xl bg-white border border-dusty/15 hover:border-gold figma-card text-left"><h3 class="font-bold text-charcoal">CERM Section</h3><p class="text-xs text-gray-500 mt-1">${db.applications.length} Applications • ${db.vacancies.length} Vacancies</p></button>
+          <button type="button" onclick="goSubPage('docs')" class="p-6 rounded-3xl bg-white border border-dusty/15 hover:border-gold figma-card text-left"><h3 class="font-bold text-charcoal">Documents Controlling</h3><p class="text-xs text-gray-500 mt-1">Syed &amp; Al Najma Al Fareed</p></button>
+          <button type="button" onclick="goSubPage('expansion')" class="p-6 rounded-3xl bg-charcoal text-white border border-gold/40 figma-card text-left"><h3 class="font-bold text-gold">Future Expansion 2027</h3><p class="text-xs text-gray-300 mt-1">5 Scheduled Launches</p></button>
+        </div></div>`;
+      if (currentSubPage === 'docs') return `<div class="fade-up max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="font-serif text-3xl font-bold text-charcoal">Documents Controlling</h1>
+          <div class="inline-grid grid-cols-2 bg-dusty-soft p-1 rounded-xl"><button type="button" onclick="docsToggle='candidates'; renderPortalContent(); lucide.createIcons();" class="px-4 py-2 rounded-lg text-xs font-bold ${docsToggle==='candidates'?'bg-charcoal text-gold':'text-charcoal'}">Candidates</button><button type="button" onclick="docsToggle='employers'; renderPortalContent(); lucide.createIcons();" class="px-4 py-2 rounded-lg text-xs font-bold ${docsToggle==='employers'?'bg-charcoal text-gold':'text-charcoal'}">Employers</button></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-dusty/15 figma-card divide-y divide-gray-100">
+          ${docsToggle==='candidates'
+            ? `<div class="px-6 py-4 flex items-center justify-between"><div><div class="font-bold text-charcoal">1. Syed</div><div class="text-xs text-gray-500">Facility Technician (HVAC) • All 5 Docs Verified</div></div><button type="button" onclick="openModal('1. Syed — Documents','Verified Package','<div class=&quot;space-y-2 text-xs&quot;><div class=&quot;p-3 rounded-xl bg-emerald-50 font-bold text-emerald-800&quot;>✓ Photo, CV, Educational Cert, Career Cert, Passport</div><div class=&quot;p-3 rounded-xl bg-dusty-soft text-charcoal&quot;>Stage: Visa Issued &amp; Flight Booked via SABR Tours</div></div>')" class="px-4 py-2 rounded-xl bg-charcoal text-gold text-xs font-bold">View</button></div>`
+            : `<div class="px-6 py-4 flex items-center justify-between"><div><div class="font-bold text-charcoal">1. Al Najma Al Fareed Facility Management</div><div class="text-xs text-gray-500">License: CN-2948102 • 8 Vacancies</div></div><button type="button" onclick="openModal('1. Al Najma Al Fareed Facility Management','Confidential License: CN-2948102','<div class=&quot;text-sm text-gray-700&quot;>Active Vacancies: 8 • Expiry: 2027-02-28 • Location: Dubai</div>')" class="px-4 py-2 rounded-xl bg-charcoal text-gold text-xs font-bold">View</button></div>`}
+        </div></div>`;
+      if (currentSubPage === 'expansion') return `<div class="fade-up max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-5"><h1 class="font-serif text-3xl font-bold text-charcoal">Future Expansion 2027</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${[['SABR E-Service','Apr 2027'],['SABR Cafeteria','Jun/Jul 2027'],['SABR Technical Services','Aug/Sep 2027'],['SABR Facility Management','Oct/Nov 2027'],['SABR Import and Export','Dec 2027']].map(([n,d])=>`<div class="bg-white rounded-3xl p-6 border border-dusty/15 figma-card"><span class="px-2.5 py-1 rounded-full bg-charcoal text-gold text-[10px] font-bold">${d}</span><h3 class="font-bold text-lg text-charcoal mt-3">${n}</h3></div>`).join('')}
+        </div></div>`;
+      return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4"><h1 class="font-serif text-3xl font-bold text-charcoal">CERM Queues</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${db.applications.map(a=>`<div class="bg-white p-5 rounded-2xl border border-dusty/15 figma-card"><div class="font-bold text-charcoal">${a.name}</div><div class="text-xs text-dusty">${a.jobTitle}</div><div class="text-[11px] text-gray-500 mt-1">${a.docs}</div></div>`).join('')}</div></div>`;
+    }
+
+    // ---------- SABR MEDIA PORTAL (WITH SOCIAL LINK INPUTS & LIVE FIT-TO-SCREEN PREVIEW) ----------
+    function renderMediaPortal() {
+      if (currentSubPage === 'home') {
+        return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6">${renderCompactTicker()}${renderDualSquareCarousels(false)}<div class="text-center"><button type="button" onclick="goSubPage('submit-ad')" class="px-8 py-3.5 rounded-xl bg-gold text-charcoal font-bold text-sm shadow-md">Publish New Advertisement →</button></div></div>`;
+      }
+      if (currentSubPage === 'about') {
+        return `<div class="fade-up max-w-5xl mx-auto px-4 sm:px-6 py-8">${renderServiceDetails()}</div>`;
+      }
+
+      return `
+        <div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- LEFT: Submission Form -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-dusty/15 figma-card overflow-hidden">
+              <div class="bg-charcoal text-white p-6 border-b-4 border-gold">
+                <h1 class="font-serif text-2xl font-bold">Submit Ad / Publish Advertisement</h1>
+                <p class="text-xs text-gray-300 mt-1">All social links you enter become clickable template icons on your square banner.</p>
+              </div>
+              <form onsubmit="publishMediaAd(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Brand Name</label>
+                    <input id="ma-brand" type="text" required value="${adDraft.brand === 'Your Brand Name' ? '' : adDraft.brand}" placeholder="e.g. Gulf Luxury Motors" oninput="updateAdDraft('brand', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Sector</label>
+                    <select id="ma-sector" onchange="updateAdDraft('sector', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty">
+                      ${SECTORS.map(s => `<option ${adDraft.sector === s.name ? 'selected' : ''}>${s.name}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Media Type & Upload -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-charcoal uppercase">Banner Media (1:1 Square)</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="mediaSourceType='Image'; updateAdDraft('mediaType','Image'); renderPortalContent(); lucide.createIcons();" class="px-3 py-1 rounded-lg text-[11px] font-bold ${mediaSourceType==='Image'?'bg-charcoal text-gold':'bg-dusty-soft text-charcoal'}">Image (4MB)</button>
+                      <button type="button" onclick="mediaSourceType='Video'; updateAdDraft('mediaType','Video'); renderPortalContent(); lucide.createIcons();" class="px-3 py-1 rounded-lg text-[11px] font-bold ${mediaSourceType==='Video'?'bg-charcoal text-gold':'bg-dusty-soft text-charcoal'}">Video (30MB)</button>
+                    </div>
+                  </div>
+                  <label class="block p-3.5 rounded-xl border border-dashed border-dusty/40 bg-dusty-soft/40 text-center cursor-pointer text-xs font-bold text-charcoal hover:bg-dusty-soft transition">
+                    <i data-lucide="upload-cloud" class="w-4 h-4 inline-block mr-1 text-dusty"></i>
+                    Upload Square ${mediaSourceType} (Max ${mediaSourceType==='Image'?'4MB':'30MB'})
+                    <input type="file" class="hidden" accept="${mediaSourceType==='Image'?'image/*':'video/*'}" onchange="validateSingleFile(this, ${mediaSourceType==='Image'?4:30})" />
+                  </label>
+                </div>
+
+                <!-- Description -->
+                <div>
+                  <label class="block text-[11px] font-bold text-charcoal uppercase mb-1">Description (Max 50 Words)</label>
+                  <textarea id="ma-desc" rows="2" required placeholder="Short promotional words shown on the banner..." oninput="updateAdDraft('desc', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-canvas text-sm outline-none focus:border-dusty">${adDraft.desc.startsWith('Write your short') ? '' : adDraft.desc}</textarea>
+                </div>
+
+                <!-- ALL SOCIAL MEDIA PLATFORMS + DIRECT URL LINK INPUTS -->
+                <div class="p-4 rounded-2xl bg-dusty-soft/60 border border-dusty/20 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-charcoal uppercase tracking-wider flex items-center gap-1.5">
+                      <i data-lucide="link-2" class="w-3.5 h-3.5 text-dusty"></i> Social Media Links (Redirect URLs)
+                    </span>
+                    <span class="text-[10px] text-dusty font-semibold">All 7 platforms supported</span>
+                  </div>
+                  <div class="space-y-2">
+                    ${SOCIAL_PLATFORMS.map(p => `
+                      <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-gray-200">
+                        <span class="w-7 h-7 rounded-lg ${p.bg} flex items-center justify-center shrink-0" title="${p.label}">${p.svg}</span>
+                        <span class="text-[11px] font-bold text-charcoal w-20 shrink-0">${p.label}</span>
+                        <input type="url" value="${adDraft.socials[p.id] || ''}" placeholder="${p.placeholder}" oninput="updateAdSocial('${p.id}', this.value)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-canvas border border-gray-200 text-xs outline-none focus:border-dusty" />
+                      </div>`).join('')}
+                  </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                  <label class="block text-[11px] font-bold text-charcoal uppercase mb-1.5">Payment Gateway</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] font-bold">
+                    ${['Apple Pay','Samsung Wallet','Google Pay','Card','PayPal'].map((p,i)=>`<label class="p-2 rounded-lg border border-gray-200 bg-canvas text-center cursor-pointer"><input type="radio" name="pay" ${i===0?'checked':''} class="mr-1" />${p}</label>`).join('')}
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm shadow-md transition">
+                  Publish Advertisement Live
+                </button>
+              </form>
+            </div>
+
+            <!-- RIGHT: Live Fit-to-Screen Square Banner Preview -->
+            <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center space-y-3">
+              <div class="text-center">
+                <span class="px-3 py-1 rounded-full bg-charcoal text-gold text-[10px] font-bold uppercase tracking-wider">Live Banner Preview</span>
+                <p class="text-[11px] text-gray-500 mt-1.5">Compact fit-to-screen size (max 330px square)</p>
+              </div>
+              <div id="live-ad-preview-slot" class="w-full flex justify-center">
+                ${renderCompactAdCard(adDraft, false)}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function updateAdDraft(field, value) {
+      adDraft[field] = value || (field === 'brand' ? 'Your Brand Name' : '');
+      refreshLivePreview();
+    }
+    function updateAdSocial(platformId, url) {
+      adDraft.socials[platformId] = url.trim();
+      refreshLivePreview();
+    }
+    function refreshLivePreview() {
+      const slot = document.getElementById('live-ad-preview-slot');
+      if (slot) {
+        slot.innerHTML = renderCompactAdCard(adDraft, false);
+        lucide.createIcons();
+      }
+    }
+
+    function publishMediaAd(e) {
+      e.preventDefault();
+      const brand = (document.getElementById('ma-brand').value || '').trim();
+      const newAd = {
+        brand,
+        sector: document.getElementById('ma-sector').value,
+        desc: (document.getElementById('ma-desc').value || '').trim(),
+        mediaType: mediaSourceType,
+        img: adDraft.img,
+        socials: { ...adDraft.socials }
+      };
+      adSlides.unshift(newAd);
+      adIdx = 0;
+      showToast(`"${brand}" published live with clickable social links!`);
+      goSubPage('home');
+    }
+
+    // ---------- SABR GROUP MASTER ADMIN CONTROL PANEL ----------
+    function renderGroupAdminPortal() {
+      return `
+        <div class="fade-up max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+          ${renderCompactTicker()}
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><span class="text-xs font-bold uppercase tracking-widest text-dusty">ADMIN • MD • CEO • CFO</span><h1 class="font-serif text-3xl font-bold text-charcoal">Master Admin Control Panel</h1></div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="openBookingPortal()" class="px-3 py-2 rounded-xl bg-white border border-dusty/20 text-xs font-bold text-charcoal hover:bg-gold-soft">Booking Portal</button>
+              <button type="button" onclick="openMediaPortal()" class="px-3 py-2 rounded-xl bg-white border border-dusty/20 text-xs font-bold text-charcoal hover:bg-gold-soft">Media Portal</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 bg-dusty-soft p-1 rounded-2xl border border-dusty/20">
+              ${[['sectors','15 Sectors Grid'],['cms','No-Code UI/UX CMS'],['database','Database Control']].map(([k,lbl])=>`<button type="button" onclick="adminMainTab='${k}'; renderPortalContent(); lucide.createIcons();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${adminMainTab===k?'bg-charcoal text-gold':'text-charcoal hover:bg-white/60'}">${lbl}</button>`).join('')}
+            </div>
+          </div>
+          ${adminMainTab === 'sectors' ? renderCleanAdminSectorsGrid() : ''}
+          ${adminMainTab === 'cms' ? renderNoCodeCMS() : ''}
+          ${adminMainTab === 'database' ? renderDatabaseConsole() : ''}
+        </div>`;
+    }
+
+    function renderCleanAdminSectorsGrid() {
+      return `
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          ${SECTORS.map((s, i) => `
+            <button type="button" onclick="openSectorControlModal(${i})" class="bg-white hover:bg-dusty-soft/60 rounded-2xl p-4 border ${s.live?'border-gold shadow-sm':'border-dusty/15'} text-left flex flex-col justify-between min-h-[112px] transition figma-card">
+              <div class="flex items-center justify-between w-full">
+                <div class="w-8 h-8 rounded-xl ${s.live?'bg-charcoal text-gold':'bg-dusty-soft text-dusty'} flex items-center justify-center"><i data-lucide="${s.live?'activity':'building-2'}" class="w-4 h-4"></i></div>
+                ${s.live ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-extrabold uppercase">LIVE</span>` : `<span class="px-2 py-0.5 rounded-full bg-canvas border border-gray-200 text-gray-500 text-[9px] font-bold uppercase">2027</span>`}
+              </div>
+              <div class="mt-3"><h3 class="font-bold text-charcoal text-xs leading-snug">${s.name}</h3><span class="text-[10px] text-gray-400 font-semibold mt-0.5 inline-flex items-center gap-0.5">Open Panel <i data-lucide="chevron-right" class="w-3 h-3"></i></span></div>
+            </button>`).join('')}
+        </div>`;
+    }
+
+    function openSectorControlModal(idx) {
+      const s = SECTORS[idx];
+      openModal(s.name, s.live ? 'LIVE Operational Sector' : 'Planned Expansion 2027', `
+        <div class="space-y-3">
+          <button type="button" onclick="closeModal(); openSectorPortalFor(${idx})" class="w-full p-3 rounded-xl bg-charcoal text-gold text-xs font-bold">Open ${s.name} Staff Portal →</button>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${['Reports (Daily/Weekly/Monthly/Yearly/Older)', 'Employees', 'Planning / Execution', 'Scheduling & Alerts', 'Financial Reports'].map(t => `<button type="button" onclick="showToast('Opened ${t} for ${s.name}')" class="p-3 rounded-xl bg-canvas hover:bg-dusty-soft border border-gray-200 text-xs font-bold text-charcoal text-left">${t}</button>`).join('')}
+          </div>
+        </div>`);
+    }
+
+    function renderNoCodeCMS() {
+      return `
+        <form onsubmit="saveNoCodeCMS(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-dusty/15 figma-card space-y-5">
+          <div class="flex items-center justify-between"><h2 class="font-serif text-xl font-bold text-charcoal">No-Code Live UI/UX CMS</h2><span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Syncs Live Across Portals</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="space-y-2"><label class="text-xs font-bold uppercase text-dusty">Vision Text</label><textarea id="cms-v-text" rows="5" class="w-full p-3 rounded-xl border border-gray-200 bg-canvas text-xs">${cmsData.visionText}</textarea><input id="cms-v-img" type="url" value="${cmsData.visionImg}" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-canvas text-xs" /></div>
+            <div class="space-y-2"><label class="text-xs font-bold uppercase text-dusty">Mission Text</label><textarea id="cms-m-text" rows="5" class="w-full p-3 rounded-xl border border-gray-200 bg-canvas text-xs">${cmsData.missionText}</textarea><input id="cms-m-img" type="url" value="${cmsData.missionImg}" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-canvas text-xs" /></div>
+            <div class="space-y-2"><label class="text-xs font-bold uppercase text-dusty">Values Text</label><textarea id="cms-val-text" rows="5" class="w-full p-3 rounded-xl border border-gray-200 bg-canvas text-xs">${cmsData.valueText}</textarea><input id="cms-val-img" type="url" value="${cmsData.valueImg}" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-canvas text-xs" /></div>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-gold text-charcoal font-bold text-xs">Publish Changes Live</button>
+        </form>`;
+    }
+
+    function saveNoCodeCMS(e) {
+      e.preventDefault();
+      cmsData.visionText = document.getElementById('cms-v-text').value;
+      cmsData.visionImg = document.getElementById('cms-v-img').value;
+      cmsData.missionText = document.getElementById('cms-m-text').value;
+      cmsData.missionImg = document.getElementById('cms-m-img').value;
+      cmsData.valueText = document.getElementById('cms-val-text').value;
+      cmsData.valueImg = document.getElementById('cms-val-img').value;
+      showToast('Live UI/UX CMS updated across Candidate & Employer portals!');
+    }
+
+    function renderDatabaseConsole() {
+      const tables = ['applications', 'vacancies', 'ads', 'flights', 'users'];
+      const rows = (db[dbActiveTable] || []).filter(r => JSON.stringify(r).toLowerCase().includes(dbSearch.toLowerCase()));
+      return `
+        <div class="bg-white rounded-3xl p-6 border border-dusty/15 figma-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">${tables.map(t => `<button type="button" onclick="dbActiveTable='${t}'; renderPortalContent(); lucide.createIcons();" class="px-3 py-1.5 rounded-lg text-xs font-bold capitalize ${dbActiveTable===t?'bg-charcoal text-gold':'bg-dusty-soft text-charcoal'}">${t} (${db[t].length})</button>`).join('')}</div>
+            <div class="flex items-center gap-2">
+              <input type="text" value="${dbSearch}" oninput="dbSearch=this.value; renderPortalContent(); lucide.createIcons();" placeholder="Search table..." class="px-3 py-1.5 rounded-lg border border-gray-200 bg-canvas text-xs" />
+              <button type="button" onclick="exportDBJSON()" class="px-3 py-1.5 rounded-lg bg-gold text-charcoal text-xs font-bold">Export JSON</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto"><table class="w-full text-left text-xs"><tbody class="divide-y divide-gray-100">
+            ${rows.map((r, i) => `<tr class="hover:bg-canvas"><td class="py-3 pr-4 font-mono text-gray-400">#${i+1}</td><td class="py-3 pr-4 text-charcoal font-medium">${Object.entries(r).slice(0,3).map(([k,v])=>`<span class="mr-3"><strong class="text-dusty">${k}:</strong> ${typeof v === 'object' ? JSON.stringify(v) : v}</span>`).join('')}</td><td class="py-3 text-right"><button type="button" onclick="db['${dbActiveTable}'].splice(${i},1); renderPortalContent(); showToast('Record deleted');" class="text-red-500 font-bold hover:underline">Delete</button></td></tr>`).join('')}
+          </tbody></table></div>
+        </div>`;
+    }
+
+    function exportDBJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sabr_database_export.json';
+      a.click();
+      showToast('Database exported as JSON!');
+    }
+
+    // ---------- ACCOUNTS, ROLES & ACCESS CONTROL ----------
+    let currentUser = null;
+    let signupTab = 'candidate';
+    let viewSector = null;
+
+    const DEMO_ACCOUNTS = [
+      { username: 'candidate', password: 'Candidate@123', role: 'candidate', name: 'Demo Candidate', email: 'candidate@example.com' },
+      { username: 'employer', password: 'Employer@123', role: 'employer', name: 'Demo Employer', company: 'Demo Company LLC', email: 'hr@example.com' },
+      { username: 'hrstaff', password: 'Staff@123', role: 'staff', name: 'Fatima Al Suwaidi', sector: 'SABR HR Consultancy', dept: 'HR & Recruitment', email: 'fatima.hr@sabrgroup.ae' },
+      { username: 'cafestaff', password: 'Staff@123', role: 'staff', name: 'Cafeteria Supervisor', sector: 'SABR Cafeteria', dept: 'Operations', email: 'cafe@sabrgroup.ae' },
+      { username: 'admin', password: 'Admin@123', role: 'admin', name: 'Admin Executive', sector: 'SABR Group', dept: 'Executive Management', email: 'admin@sabrgroup.ae' }
+    ];
+    let extraAccounts = [];
+    try { extraAccounts = JSON.parse(localStorage.getItem('sabr_accounts') || '[]'); } catch (e) { extraAccounts = []; }
+
+    function getAccounts() { return [...DEMO_ACCOUNTS, ...extraAccounts]; }
+
+    function roleLabel(a) {
+      if (!a) return '';
+      if (a.role === 'admin') return 'Group Admin';
+      if (a.role === 'staff') return a.sector;
+      return a.role === 'employer' ? 'Employer' : 'Candidate';
+    }
+
+    function homeViewFor(a) {
+      if (!a) return 'login';
+      if (a.role === 'admin') return 'group';
+      if (a.role === 'staff') return a.sector === 'SABR HR Consultancy' ? 'hr' : 'sector';
+      return a.role;
+    }
+
+    function canAccess(view) {
+      if (!currentUser) return false;
+      const r = currentUser.role;
+      if (view === 'group') return r === 'admin';
+      if (view === 'hr') return r === 'admin' || (r === 'staff' && currentUser.sector === 'SABR HR Consultancy');
+      if (view === 'sector') return r === 'staff' || r === 'admin';
+      if (view === 'candidate') return r === 'candidate' || r === 'admin';
+      if (view === 'employer') return r === 'employer' || r === 'admin';
+      if (view === 'booking' || view === 'media') return true;
+      return false;
+    }
+
+    // Guarded navigation: portals need a login and the right role
+    const _navigateToBase = navigateTo;
+    navigateTo = function (view, subPage) {
+      const isPortal = !['splash', 'login', 'signup'].includes(view);
+      if (isPortal && !canAccess(view)) {
+        if (!currentUser) { showToast('Please log in first'); _navigateToBase('login'); }
+        else showToast('This portal is not available for your account');
+        return;
+      }
+      _navigateToBase(view, subPage);
+    };
+
+    const _goSubPageBase = goSubPage;
+    goSubPage = function (page) {
+      if (page === 'exit') { navigateTo(homeViewFor(currentUser)); return; }
+      _goSubPageBase(page);
+    };
+
+    const _renderHeaderBase = renderHeaderAndDrawer;
+    renderHeaderAndDrawer = function () {
+      _renderHeaderBase();
+      const chip = document.getElementById('user-chip');
+      if (chip) {
+        chip.textContent = currentUser ? `${currentUser.name} · ${roleLabel(currentUser)}` : '';
+        chip.classList.toggle('md:inline-flex', !!currentUser);
+        chip.classList.toggle('hidden', !currentUser);
+      }
+    };
+
+    function openSectorPortalFor(idx) {
+      viewSector = SECTORS[idx].name;
+      navigateTo(idx === 0 ? 'hr' : 'sector');
+    }
+
+    function signOut() {
+      toggleDrawer(false);
+      currentUser = null;
+      viewSector = null;
+      showToast('Signed out');
+      navigateTo('login');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim().toLowerCase();
+      const p = document.getElementById('login-pass').value;
+      const acc = getAccounts().find(a => a.username.toLowerCase() === u && a.password === p);
+      if (!acc) { showToast('Invalid user name or password'); return; }
+      currentUser = acc;
+      viewSector = null;
+      e.target.reset();
+      showToast(`Welcome, ${acc.name}`);
+      navigateTo(homeViewFor(acc));
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const panel = document.getElementById('su-' + signupTab);
+      const v = [...panel.querySelectorAll('input')].map(i => i.value.trim());
+      let acc;
+      if (signupTab === 'candidate') {
+        const [name, phone, email, job, username, password] = v;
+        acc = { name, phone, email, job, username, password, role: 'candidate' };
+      } else if (signupTab === 'employer') {
+        const [company, contact, license, email, phone, username, password] = v;
+        acc = { name: contact || company, company, license, email, phone, username, password, role: 'employer' };
+      } else {
+        const [name, staffId, email, username, password] = v;
+        acc = { name, staffId, email, username, password, role: 'staff',
+                sector: document.getElementById('su-staff-sector').value,
+                dept: document.getElementById('su-staff-dept').value };
+      }
+      if (!acc.name || !acc.email || !acc.username || !acc.password || (acc.role === 'staff' && !acc.staffId)) { showToast('Please fill in all required fields'); return; }
+      if (acc.password.length < 6) { showToast('Password must be at least 6 characters'); return; }
+      if (acc.role === 'staff' && !acc.email.toLowerCase().endsWith('@sabrgroup.ae')) { showToast('Staff must use an @sabrgroup.ae mail ID'); return; }
+      if (getAccounts().some(a => a.username.toLowerCase() === acc.username.toLowerCase())) { showToast('That user name is already taken'); return; }
+      extraAccounts.push(acc);
+      try { localStorage.setItem('sabr_accounts', JSON.stringify(extraAccounts)); } catch (err) {}
+      db.users.push({ id: 'USR-' + String(db.users.length + 1).padStart(2, '0'), name: acc.name, role: acc.role === 'staff' ? acc.sector : acc.role, email: acc.email, status: 'Active' });
+      e.target.reset();
+      navigateTo('login');
+      document.getElementById('login-user').value = acc.username;
+      showToast('Account created. Please log in.');
+    }
+
+    // ---------- PUBLIC WEBSITE PAGES ----------
+    const SECTOR_INFO = {
+      'SABR HR Consultancy': ['users', 'Recruitment, document control and workforce mobilization for UAE employers.'],
+      'SABR Tours and Travels': ['plane', 'IATA-supported flights, holidays and visa assistance.'],
+      'SABR E-Service/Typing': ['file-text', 'Typing, document processing and government e-service support.'],
+      'SABR Cafeteria': ['coffee', 'Fresh meals and catering for offices and work sites.'],
+      'SABR Technical': ['wrench', 'Skilled electrical, HVAC and maintenance technicians.'],
+      'SABR Facilities Management': ['building-2', 'Integrated cleaning, security and building maintenance.'],
+      'SABR Import and Export': ['ship', 'Sourcing, customs coordination and trade logistics.'],
+      'SABR Real Estate and Developer': ['home', 'Property leasing, brokerage and development.'],
+      'SABR IT Technologies': ['cpu', 'Software, web and digital transformation solutions.'],
+      'SABR Manufacturing': ['factory', 'Quality production and light-industrial supply.'],
+      'SABR Retails': ['shopping-bag', 'Consumer retail and distribution outlets.'],
+      'SABR Media': ['megaphone', 'Advertising and brand promotion across SABR channels.'],
+      'SABR Automotive': ['car', 'Fleet leasing, sales and servicing.'],
+      'SABR Finance': ['landmark', 'Business finance, accounting and advisory.'],
+      'SABR Life Style': ['sparkles', 'Wellness, hospitality and lifestyle services.']
+    };
+
+    function sectorAction(name) {
+      if (name === 'SABR HR Consultancy') return currentPortal === 'employer' ? "goSubPage('hiring')" : "goSubPage('career')";
+      if (name === 'SABR Tours and Travels') return 'openBookingPortal()';
+      if (name === 'SABR Media') return 'openMediaPortal()';
+      return '';
+    }
+
+    function renderSectorCard(s) {
+      const [icon, desc] = SECTOR_INFO[s.name] || ['building-2', 'A SABR International Group business sector.'];
+      const act = sectorAction(s.name);
+      return `
+        <div class="bg-white rounded-2xl p-5 border ${s.live ? 'border-gold' : 'border-dusty/15'} figma-card flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl ${s.live ? 'bg-charcoal text-gold' : 'bg-dusty-soft text-dusty'} flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+            ${s.live ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-extrabold uppercase">Live</span>' : '<span class="px-2 py-0.5 rounded-full bg-canvas border border-gray-200 text-gray-500 text-[9px] font-bold uppercase">Launching 2027</span>'}
+          </div>
+          <h3 class="font-serif text-base font-bold text-charcoal leading-snug">${s.name}</h3>
+          <p class="text-xs text-gray-600 leading-relaxed flex-1">${desc}</p>
+          ${act ? `<button type="button" onclick="${act}" class="mt-1 self-start px-4 py-2 rounded-xl bg-charcoal hover:bg-dusty text-gold text-[11px] font-bold transition">Explore →</button>` : ''}
+        </div>`;
+    }
+
+    function renderSectorsPage() {
+      return `
+        <div class="space-y-6">
+          <div class="text-center"><span class="text-xs font-bold uppercase tracking-widest text-dusty">One Group, 15 Sectors</span>
+            <h1 class="font-serif text-3xl font-bold text-charcoal mt-1">Our Business Sectors</h1>
+            <p class="text-sm text-gray-600 mt-2 max-w-2xl mx-auto">Three sectors are live today. The rest launch through 2027.</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${SECTORS.map(renderSectorCard).join('')}</div>
+        </div>`;
+    }
+
+    function renderToursPage() {
+      const more = [
+        { title: 'Maldives Island Retreat', duration: '5 Days / 4 Nights', price: 'AED 3,350', tag: 'Maldives', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Kerala Backwaters', duration: '6 Days / 5 Nights', price: 'AED 1,990', tag: 'India', img: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80' },
+        { title: 'Bangkok & Phuket', duration: '7 Days / 6 Nights', price: 'AED 2,780', tag: 'Thailand', img: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=700&q=80' }
+      ];
+      const all = [...tourSlides, ...more];
+      return `
+        <div class="space-y-6">
+          <div class="text-center"><span class="text-xs font-bold uppercase tracking-widest text-dusty">SABR Tours and Travels</span>
+            <h1 class="font-serif text-3xl font-bold text-charcoal mt-1">Holiday Packages</h1>
+            <p class="text-sm text-gray-600 mt-2">IATA-supported flights, curated hotels and visa assistance.</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${all.map(t => `
+              <div class="bg-white rounded-2xl border border-dusty/15 figma-card overflow-hidden flex flex-col">
+                <div class="relative aspect-[4/3] bg-charcoal"><img src="${t.img}" onerror="this.src='https://placehold.co/600x450/352944/D4AF37?text=${encodeURIComponent(t.title)}'" alt="${t.title}" class="w-full h-full object-cover" />
+                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-charcoal/80 text-gold text-[10px] font-bold">${t.tag}</span></div>
+                <div class="p-4 flex flex-col gap-2 flex-1">
+                  <h3 class="font-serif text-base font-bold text-charcoal">${t.title}</h3>
+                  <div class="flex items-center justify-between text-xs"><span class="text-gray-500 font-medium">${t.duration}</span><span class="font-extrabold text-dusty">From ${t.price}</span></div>
+                  <button type="button" onclick="openBookingPortal()" class="mt-auto px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-charcoal text-xs font-bold transition">Book Flight →</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderFaqPage() {
+      const faqs = [
+        ['How do I apply for a job?', 'Create a Candidate account, log in, open Career, choose a vacancy and upload your documents (max 5MB each).'],
+        ['Who can see an employer\'s Trade License number?', 'Only SABR HR staff. It is never shown to candidates.'],
+        ['How do I book a flight?', 'Use the Book Flight button on any tour banner or on the Tours page. It opens the SABR Booking portal.'],
+        ['How do I advertise my brand?', 'Click To Advertise Here on any banner. It opens the SABR Media portal where you publish a square banner with your social links.'],
+        ['I am SABR Group staff. How do I register?', 'Choose SABR Group Staff on the Sign Up page and register with your @sabrgroup.ae mail ID, sector and department.'],
+        ['I forgot my password.', 'Use Forgot Password on the login page and enter your registered email.']
+      ];
+      return `
+        <div class="space-y-5">
+          <div class="text-center"><span class="text-xs font-bold uppercase tracking-widest text-dusty">Help Centre</span>
+            <h1 class="font-serif text-3xl font-bold text-charcoal mt-1">Frequently Asked Questions</h1></div>
+          <div class="space-y-3">
+            ${faqs.map(([q, a]) => `<details class="bg-white rounded-2xl border border-dusty/15 figma-card px-5 py-4 group"><summary class="cursor-pointer font-bold text-sm text-charcoal">${q}</summary><p class="text-sm text-gray-600 leading-relaxed mt-2">${a}</p></details>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderHomeHero(kind) {
+      const t = kind === 'candidate'
+        ? ['Find Your Next Career in the UAE', 'Verified vacancies, secure document handling and full support from application to arrival.', 'Browse Careers', 'career']
+        : ['Hire Verified Talent, Faster', 'Post vacancies in minutes. SABR HR screens documents and manages mobilization for you.', 'Post a Vacancy', 'hiring'];
+      return `
+        <div class="relative rounded-3xl overflow-hidden arch-dusty text-white p-8 sm:p-12 figma-card">
+          <div class="relative max-w-2xl space-y-3">
+            <span class="px-3 py-1 rounded-full bg-gold text-charcoal text-[10px] font-bold uppercase tracking-wider">Welcome${currentUser ? ', ' + currentUser.name : ''}</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">${t[0]}</h1>
+            <p class="text-sm sm:text-base text-gray-200 leading-relaxed">${t[1]}</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="goSubPage('${t[3]}')" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm">${t[2]} →</button>
+              <button type="button" onclick="goSubPage('sectors')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-sm">Our 15 Sectors</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderHomeExtras(kind) {
+      const steps = kind === 'candidate'
+        ? [['Create an account', 'Sign up as a Candidate in under a minute.'], ['Apply with documents', 'Upload photo, CV and certificates securely.'], ['SABR HR takes over', 'Verification, visa and flight booking tracked for you.']]
+        : [['Register your company', 'Sign up as an Employer with your trade license.'], ['Post your vacancy', 'Describe the role, benefits and deadline.'], ['Receive verified candidates', 'SABR HR screens and mobilizes for you.']];
+      const stats = [['15', 'Business Sectors'], ['40+', 'Global Destinations'], ['IATA', 'Supported Travel'], ['UAE', 'Wide Coverage']];
+      return `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          ${stats.map(([n, l]) => `<div class="bg-white rounded-2xl p-5 border border-dusty/15 figma-card text-center"><div class="font-serif text-3xl font-extrabold text-dusty">${n}</div><div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mt-1">${l}</div></div>`).join('')}
+        </div>
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-charcoal mb-3">How It Works</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${steps.map(([t, d], i) => `<div class="bg-white rounded-2xl p-6 border border-dusty/15 figma-card"><div class="w-9 h-9 rounded-full bg-charcoal text-gold font-extrabold flex items-center justify-center mb-3">${i + 1}</div><h3 class="font-bold text-charcoal">${t}</h3><p class="text-xs text-gray-600 mt-1 leading-relaxed">${d}</p></div>`).join('')}
+          </div>
+        </div>
+        ${kind === 'candidate' ? `
+        <div>
+          <div class="flex items-center justify-between mb-3"><h2 class="font-serif text-2xl font-bold text-charcoal">Featured Vacancies</h2><button type="button" onclick="goSubPage('career')" class="text-xs font-bold text-dusty underline underline-offset-2">View all</button></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${db.vacancies.slice(0, 4).map(j => `<div class="bg-white rounded-2xl p-5 border border-dusty/15 figma-card flex items-center justify-between gap-3"><div><span class="px-2.5 py-0.5 rounded-full bg-dusty-soft text-dusty text-[11px] font-bold">${j.location}</span><h3 class="font-bold text-charcoal mt-1.5">${j.title}</h3><p class="text-xs text-dusty font-semibold">${j.salary}</p></div><button type="button" onclick="openApplyForm('${j.id}')" class="px-5 py-2 rounded-xl bg-charcoal text-gold font-bold text-xs shrink-0">Apply</button></div>`).join('')}
+          </div>
+        </div>` : ''}
+        <div>
+          <div class="flex items-center justify-between mb-3"><h2 class="font-serif text-2xl font-bold text-charcoal">Our Sectors</h2><button type="button" onclick="goSubPage('sectors')" class="text-xs font-bold text-dusty underline underline-offset-2">View all 15</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${SECTORS.slice(0, 6).map(renderSectorCard).join('')}</div>
+        </div>
+        <div class="rounded-3xl bg-charcoal text-white p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gold/30">
+          <div><h3 class="font-serif text-xl font-bold text-gold">Have a question?</h3><p class="text-sm text-gray-300 mt-1">Our team replies within one business day.</p></div>
+          <button type="button" onclick="goSubPage('contact')" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-bold text-sm shrink-0">Contact Us</button>
+        </div>`;
+    }
+
+    function decorateHome(markup, kind) {
+      markup = markup.replace('space-y-6">', 'space-y-6">' + renderHomeHero(kind));
+      const i = markup.lastIndexOf('</div>');
+      return markup.slice(0, i) + renderHomeExtras(kind) + markup.slice(i);
+    }
+    const _candidateBase = renderCandidatePortal;
+    renderCandidatePortal = function () { const m = _candidateBase(); return currentSubPage === 'home' ? decorateHome(m, 'candidate') : m; };
+    const _employerBase = renderEmployerPortal;
+    renderEmployerPortal = function () { const m = _employerBase(); return currentSubPage === 'home' ? decorateHome(m, 'employer') : m; };
+
+    // ---------- OTHER SECTOR STAFF PORTAL ----------
+    function renderSectorPortal() {
+      const sector = viewSector || (currentUser && currentUser.sector) || 'SABR Group';
+      if (currentSubPage === 'employees') {
+        const rows = [[currentUser ? currentUser.name : 'Staff', currentUser ? currentUser.dept || 'Operations' : 'Operations'], ['Sample Employee 1', 'Operations'], ['Sample Employee 2', 'Administration']];
+        return `<div class="fade-up max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4"><h1 class="font-serif text-3xl font-bold text-charcoal">${sector} Employees</h1>
+          <div class="bg-white rounded-3xl border border-dusty/15 figma-card divide-y divide-gray-100">${rows.map(([n, d]) => `<div class="px-6 py-4 flex items-center justify-between"><div class="font-bold text-charcoal">${n}</div><span class="text-xs text-dusty font-semibold">${d}</span></div>`).join('')}</div>
+          <p class="text-[11px] text-gray-400">Sample data for prototype.</p></div>`;
+      }
+      const tiles = [['Reports', 'Daily / Weekly / Monthly / Yearly / Older', 'bar-chart-3'], ['Employees', 'Staff directory and attendance', 'users'], ['Planning / Execution', 'Targets and task tracking', 'target'], ['Scheduling & Alerts', 'Meetings, deadlines and reminders', 'bell'], ['Financial Reports', 'Revenue, expense and invoices', 'wallet']];
+      return `<div class="fade-up max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        ${renderCompactTicker()}
+        <div class="arch-dusty rounded-3xl p-7 sm:p-9 text-white figma-card"><span class="px-3 py-1 rounded-full bg-gold text-charcoal text-[10px] font-bold uppercase">Staff Portal</span>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-2">${sector}</h1>
+          <p class="text-sm text-gray-200 mt-1">${currentUser ? currentUser.name : ''} · ${currentUser && currentUser.dept ? currentUser.dept : ''}</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${tiles.map(([t, d, ic]) => `<button type="button" onclick="${t === 'Employees' ? "goSubPage('employees')" : `showToast('Opened ${t} for ${sector}')`}" class="p-6 rounded-3xl bg-white border border-dusty/15 hover:border-gold figma-card text-left"><div class="w-10 h-10 rounded-xl bg-dusty-soft text-dusty flex items-center justify-center mb-3"><i data-lucide="${ic}" class="w-5 h-5"></i></div><h3 class="font-bold text-charcoal">${t}</h3><p class="text-xs text-gray-500 mt-1">${d}</p></button>`).join('')}
+        </div></div>`;
+    }
+
+    // ---------- HELPERS ----------
+    function togglePassword(id) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
+    
+    function setSignupTab(tab) { signupTab = tab;
+      document.querySelectorAll('.st-tab').forEach(b => { b.className = b.dataset.st === tab ? 'st-tab py-2.5 px-2 rounded-xl text-xs font-bold transition bg-charcoal text-gold shadow-sm' : 'st-tab py-2.5 px-2 rounded-xl text-xs font-bold transition text-charcoal hover:bg-white/60'; });
+      ['candidate', 'employer', 'staff'].forEach(t => document.getElementById('su-' + t).classList.toggle('hidden', t !== tab));
+    }
+    
+    function validateSingleFile(input, maxMB) {
+      const f = input.files?.[0]; if (!f) return;
+      if (f.size > maxMB * 1024 * 1024) { input.value = ''; showToast(`Rejected: File exceeds ${maxMB}MB max.`); }
+      else showToast(`Attached: ${f.name}`);
+    }
+    function openModal(title, sub, html) {
+      document.getElementById('modal-title').textContent = title;
+      const s = document.getElementById('modal-subtitle');
+      if (sub) { s.textContent = sub; s.classList.remove('hidden'); } else s.classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+    function openForgotModal() { openModal('Reset Password', '', `<form onsubmit="event.preventDefault(); closeModal(); showToast('Password reset link sent.');" class="space-y-3"><input type="email" required placeholder="Registered email" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-canvas text-sm" /><button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-gold font-bold text-sm">Send Reset Link</button></form>`); }
+    function openNotificationsModal() { openModal('Notifications', `${notifications.length} active`, `<div class="space-y-3">${notifications.map(n => `<div class="p-4 rounded-2xl bg-canvas border border-gray-200"><div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-dusty uppercase">${n.target}</span><span class="text-gray-400">${n.time}</span></div><div class="font-bold text-sm text-charcoal">${n.title}</div><p class="text-xs text-gray-600 mt-0.5">${n.desc}</p></div>`).join('')}</div>`); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('su-staff-sector').innerHTML = SECTORS.map(s => `<option>${s.name}</option>`).join('');
+      document.getElementById('su-staff-dept').innerHTML = DEPARTMENTS.map(d => `<option>${d}</option>`).join('');
+      startCarousels();
+      navigateTo('splash');
+    });
+  </script>
+</body>
+</html>
